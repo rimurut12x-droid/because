@@ -18,7 +18,32 @@ call it from Claude, Cursor or any MCP client.
 Built for **Long Tail: a CoinGecko API hackathon on Solana**, AI Agents track. Everything here
 was built from 6 Dec 2026. It is read-only: it never signs, trades or holds funds.
 
-<!-- RESULTS -->
+## What it found on its first run
+
+The watcher's first scan (6 Dec 2026, 14:13 to 14:18 UTC, CoinGecko public API, no key) found
+9 sharp movers in 40 trending Solana pools and wrote 5 notes on its own, in
+[docs/sample-notes/](docs/sample-notes/):
+
+| Token | Move | Likely causes | Ruled out |
+|---|---|---|---|
+| $Blip | +330% in 2 hours | graduated from its launchpad at 12:26 UTC, new token, 13 new pools, many small trades, thin pool | market, one wallet, developer, one-sided flow |
+| $pls | +139% in 1 hour | new token (9 hours), volume 3.4x usual, thin pool ($47k through $11k) | market, graduation, one wallet, developer, flow |
+| $Pinu | -65% in 2 hours | new token (7 hours), thin pool | market, one wallet (6% max), developer, flow, volume burst |
+| $P=NIS | -39% in 1 hour | thin pool | market, launch, graduation, one wallet, developer, flow, volume burst |
+| $MEMESTONK | +44% in 3 hours | new token, thin pool | market, one wallet, developer, flow, volume burst |
+
+- **The market explained none of them**: SOL moved between -0.8% and +1.7% over the same hours.
+- **No single wallet drove any of them**: in four, the biggest wallet did at most 12% of the
+  large buying or selling; in $Blip one wallet did 25%, but large trades were too small a part
+  of the volume to matter. No developer wallet made a large trade.
+- **All 5 traded more during the move than their main pool holds**, and 4 of 5 were less than
+  a day old. On this day the "why" was mostly *thin and new*, not a whale.
+- In all 5 the agent had to **raise its trade-size floor** before the trade list reached the
+  start of the move. Every note passed the grounding check: 13 sourced numbers each, 65 in all.
+
+![Receipts](docs/screenshot-receipts.png)
+
+![The agent at work](docs/screenshot-agent.png)
 
 ## What the agent does
 
