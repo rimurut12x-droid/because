@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Because: why did that Solana token move?</title>
+  <link rel="icon" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="mark">∵</span> Because</a>
+    <nav><a href="#feed">Notes</a><a href="#agent">Agent</a><a href="#how">How it works</a><a href="https://github.com/rimurut12x-droid/because" target="_blank" rel="noopener">GitHub</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Why did it move?<br /><em>Because</em>, with receipts.</h1>
+      <p class="lede">An agent that watches Solana tokens on CoinGecko, works out why they moved, and writes a short note in which every number links to the call it came from. It also tells you what it checked and ruled out.</p>
+      <form id="ask" class="ask">
+        <input id="mint" placeholder="Paste a Solana token address" autocomplete="off" spellcheck="false" />
+        <button type="submit">Explain the move</button>
+      </form>
+      <p id="askStatus" class="status"></p>
+    </section>
+
+    <section id="note" class="note hidden"></section>
+
+    <section class="grid">
+      <div id="feed" class="panel">
+        <div class="panel-head"><h2>Notes</h2><span class="hint">Newest first. Written by the watcher or on request.</span></div>
+        <div id="notes" class="notes"></div>
+      </div>
+      <div id="agent" class="panel">
+        <div class="panel-head"><h2>Agent</h2><button id="scanNow" class="ghost">Scan now</button></div>
+        <div id="agentState" class="agent-state"></div>
+        <ol id="agentLog" class="log"></ol>
+      </div>
+    </section>
+
+    <section id="how" class="panel how">
+      <h2>How it works</h2>
+      <ol>
+        <li><b>Watch.</b> Every 15 minutes it reads CoinGecko's trending Solana pools and picks tokens that moved 15%+ in an hour or 30%+ in six.</li>
+        <li><b>Find the move.</b> Hourly candles for the token's deepest pool: the 1 to 4 hour stretch with the biggest change in the last day.</li>
+        <li><b>Test explanations.</b> The market (SOL over the same hours), a brand-new token, a launchpad graduation, new pools, one wallet, the developer selling, one-sided flow, a volume burst, a thin pool, many small trades. Each one is supported, ruled out, or could not be tested.</li>
+        <li><b>Check on Solana.</b> The mint account (can more be printed?) and, when one wallet stands out, how old that wallet is.</li>
+        <li><b>Write, then verify.</b> The note cites a fact for every number. A checker strips the cited values and fails the note if any digit is left without a source. Only notes that pass are posted.</li>
+      </ol>
+      <p class="fine">Read-only: Because never signs, trades or holds funds. It is not financial advice. Data provided by <a href="https://www.coingecko.com?utm_source=because&utm_medium=referral" target="_blank" rel="noopener">CoinGecko</a>; mint accounts and wallet history read from Solana.</p>
+    </section>
+  </main>
+
+  <footer>Data provided by <a href="https://www.coingecko.com?utm_source=because&utm_medium=referral" target="_blank" rel="noopener">CoinGecko</a> · Solana RPC · Built for Long Tail, AI Agents track</footer>
+  <div id="pop" class="pop hidden"></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

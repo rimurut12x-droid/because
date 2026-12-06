@@ -1,0 +1,10 @@
+.research/
+.secrets/
+node_modules/
+data/
+.env
+.env.local
+.DS_Store
+out/
+.claude/
+notes/*.json

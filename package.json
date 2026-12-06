@@ -1,0 +1,15 @@
+{
+  "name": "because",
+  "version": "1.0.0",
+  "description": "An agent that explains why a Solana token moved, with a receipt for every number. CoinGecko data plus Solana RPC.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/",
+    "explain": "node scripts/explain.mjs",
+    "watch": "node scripts/watch.mjs",
+    "mcp": "node scripts/mcp.mjs"
+  }
+}
