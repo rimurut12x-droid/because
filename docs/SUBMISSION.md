@@ -7,7 +7,7 @@ Deadline: 2026-12-15 23:59:59 UTC. Winners announced 2026-12-22.
 https://github.com/rimurut12x-droid/because
 
 ## Demo video (up to 3 minutes)
-<YouTube link>
+https://youtu.be/86G_i7yXUBM
 
 ## Project name and one-line pitch
 Because: an agent that watches Solana tokens on CoinGecko, works out why one moved, and writes a short note in which every number links to the API call it came from, plus what it checked and ruled out. It runs on its own, verifies its own notes before posting them, and is also an MCP server.

@@ -11,7 +11,7 @@ tokens that moved sharply, investigates each one, verifies its own note, and pos
 that pass to Discord, Slack, Telegram or any webhook. You can also paste a token and ask, or
 call it from Claude, Cursor or any MCP client.
 
-**Demo video:** <!-- VIDEO -->
+**Demo video:** https://youtu.be/86G_i7yXUBM
 
 ![A note](docs/screenshot-note.png)
 
