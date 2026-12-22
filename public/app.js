@@ -168,5 +168,5 @@ const notes = await loadNotes();
 void loadAgent();
 if (q.get('note')) openNote(q.get('note'));
 else if (q.get('mint')) { $('#mint').value = q.get('mint'); $('#ask').requestSubmit(); }
-else if (notes[0]) openNote(notes[0].id);
+else if (notes[0]) void openNote(notes[0].id);
 setInterval(() => { void loadAgent(); void loadNotes(); }, 10_000);
