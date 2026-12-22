@@ -165,8 +165,8 @@ $('#ask').onsubmit = async (e) => {
 
 const q = new URLSearchParams(location.search);
 const notes = await loadNotes();
-loadAgent();
+void loadAgent();
 if (q.get('note')) openNote(q.get('note'));
 else if (q.get('mint')) { $('#mint').value = q.get('mint'); $('#ask').requestSubmit(); }
 else if (notes[0]) openNote(notes[0].id);
-setInterval(() => { loadAgent(); loadNotes(); }, 10_000);
+setInterval(() => { void loadAgent(); void loadNotes(); }, 10_000);
