@@ -159,7 +159,7 @@ $('#ask').onsubmit = async (e) => {
     const r = await fetch(`/api/explain?mint=${encodeURIComponent(mint)}`).then((x) => x.json());
     if (r.error) $('#askStatus').textContent = r.error;
     else if (r.status === 'quiet') $('#askStatus').textContent = `$${r.symbol}: no hourly move over 8% in the last 24 hours, nothing to explain.`;
-    else { $('#askStatus').textContent = ''; renderNote(r); history.replaceState(null, '', `/?note=${encodeURIComponent(r.id)}`); loadNotes(); }
+    else { $('#askStatus').textContent = ''; renderNote(r); history.replaceState(null, '', `/?note=${encodeURIComponent(r.id)}`); void loadNotes(); }
   } finally { btn.disabled = false; }
 };
 
