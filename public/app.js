@@ -88,7 +88,7 @@ function renderNote(r) {
     <p class="fine">Data provided by <a href="https://www.coingecko.com?utm_source=because&utm_medium=referral" target="_blank" rel="noopener">CoinGecko</a>. Solana facts read from mainnet RPC. Not financial advice.</p>`;
   $('#copy').onclick = () => {
     const src = r.facts.filter((f) => used.has(f.n)).map((f) => `[${f.n}] ${f.src?.api} ${f.src?.call}`).join('\n');
-    navigator.clipboard.writeText(`${r.note.text}\n\nSources:\n${src}`);
+    navigator.clipboard.writeText(`${r.note.text}\n\nSources:\n${src}`).catch(() => {});
     $('#copy').textContent = 'Copied';
   };
   document.querySelectorAll('.nrow').forEach((n) => n.classList.toggle('on', n.dataset.id === r.id));
