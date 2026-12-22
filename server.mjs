@@ -48,7 +48,7 @@ createServer(async (req, res) => {
       const s = watcher.state;
       return json(res, 200, { running: s.running, busy: s.busy, lastScan: s.lastScan, nextScan: s.nextScan, scans: s.scans, explained: s.explained, log: s.log.slice(0, 60) });
     }
-    if (url.pathname === '/api/agent/scan' && req.method === 'POST') { watcher.scan(); return json(res, 202, { ok: true }); }
+    if (url.pathname === '/api/agent/scan' && req.method === 'POST') { void watcher.scan(); return json(res, 202, { ok: true }); }
 
     const path = normalize(join(PUBLIC, url.pathname === '/' ? 'index.html' : url.pathname));
     if (!path.startsWith(PUBLIC)) return json(res, 403, { error: 'forbidden' });
