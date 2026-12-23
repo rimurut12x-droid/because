@@ -169,4 +169,4 @@ loadAgent();
 if (q.get('note')) openNote(q.get('note'));
 else if (q.get('mint')) { $('#mint').value = q.get('mint'); $('#ask').requestSubmit(); }
 else if (notes[0]) void openNote(notes[0].id);
-setInterval(() => { loadAgent().catch(console.error); loadNotes().catch(console.error); }, 10_000);
+setInterval(() => { void loadAgent().catch(console.error); void loadNotes().catch(console.error); }, 10_000);
