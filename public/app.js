@@ -115,6 +115,7 @@ document.addEventListener('click', (e) => {
 });
 
 async function openNote(id) {
+  if (typeof id !== 'string' || !/^[A-Za-z0-9-]+$/.test(id)) return;
   const r = await fetch(`/api/note/${encodeURIComponent(id)}`).then((x) => x.json());
   if (r.error) return;
   renderNote(r);
