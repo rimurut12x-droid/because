@@ -88,7 +88,7 @@ function renderNote(r) {
     <p class="fine">Data provided by <a href="https://www.coingecko.com?utm_source=because&utm_medium=referral" target="_blank" rel="noopener">CoinGecko</a>. Solana facts read from mainnet RPC. Not financial advice.</p>`;
   $('#copy').onclick = () => {
     const src = r.facts.filter((f) => used.has(f.n)).map((f) => `[${f.n}] ${f.src?.api} ${f.src?.call}`).join('\n');
-    navigator.clipboard.writeText(`${r.note.text}\n\nSources:\n${src}`);
+    void navigator.clipboard.writeText(`${r.note.text}\n\nSources:\n${src}`);
     $('#copy').textContent = 'Copied';
   };
   document.querySelectorAll('.nrow').forEach((n) => n.classList.toggle('on', n.dataset.id === r.id));
@@ -115,6 +115,7 @@ document.addEventListener('click', (e) => {
 });
 
 async function openNote(id) {
+  if (typeof id !== 'string' || !/^[A-Za-z0-9-]+$/.test(id)) return;
   const r = await fetch(`/api/note/${encodeURIComponent(id)}`).then((x) => x.json());
   if (r.error) return;
   renderNote(r);
@@ -168,5 +169,5 @@ const notes = await loadNotes();
 loadAgent();
 if (q.get('note')) openNote(q.get('note'));
 else if (q.get('mint')) { $('#mint').value = q.get('mint'); $('#ask').requestSubmit(); }
-else if (notes[0]) openNote(notes[0].id);
-setInterval(() => { loadAgent(); loadNotes(); }, 10_000);
+else if (notes[0]) void openNote(notes[0].id);
+setInterval(() => { void loadAgent().catch(console.error); void loadNotes().catch(console.error); }, 10_000);

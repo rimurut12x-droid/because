@@ -63,7 +63,7 @@ export function makeWatcher({ cg, everyMin = Number(process.env.WATCH_EVERY_MIN 
       if (state.running) return;
       state.running = true;
       say(`watcher on: every ${everyMin} minutes, up to ${perScan} new notes per scan`);
-      scan();
+      scan().catch(() => {});
       timer = setInterval(scan, everyMin * 60_000);
     },
     stop() { state.running = false; state.nextScan = null; clearInterval(timer); say('watcher off'); },
